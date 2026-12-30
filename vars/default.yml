@@ -11,6 +11,7 @@ mysql_packages_default:
   - "{{ mysql_server_package }}"
   - "mysql-client"
   - "mysql-shell"
+mysql_default_release: "8.0"
 
 # Overridable parameters
 _mysql_server_daemon: "{{ mysql_server_daemon | default('mysql') }}"
@@ -24,7 +25,7 @@ _mysql_backup_cron_hour: "{{ mysql_backup_cron_hour | default('04') }}"
 _mysql_backup_cron_dow: "{{ mysql_backup_cron_dow | default('*') }}"
 _mysql_backup_retention: "{{ mysql_backup_retention | default('1') }}"
 _mysql_packages: "{{ mysql_packages | default(mysql_packages_default) }}"
-_mysql_release: "{{ mysql_release | default('8.0') }}"
+_mysql_release: "{{ mysql_release | default(mysql_default_release) }}"
 _mysql_release_short: "{{ (_mysql_release | split('.'))[:2] | join('.') }}"
 _mysql_router_root: "{{ mysql_router_root | default('/var/lib/mysqlrouter') }}"
 _mysql_router_conf: "{{ mysql_router_conf | default('/etc/mysqlrouter') }}"
